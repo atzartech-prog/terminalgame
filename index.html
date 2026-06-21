@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hacker Terminal Adventure - Cyberpunk Grid Hack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Share-Tech Mono for authentic terminal font -->
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- CRT Effect overlay -->
+  <div class="crt-overlay"></div>
+  <div class="scanlines"></div>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="overlay-screen">
+    <div class="glitch-wrapper">
+      <h1 class="glitch-text" data-text="TERMINAL_ADVENTURE">TERMINAL_ADVENTURE</h1>
+    </div>
+    <div class="terminal-boot">
+      <p class="boot-line">&gt; INITIALIZING CORE INTERFACE...</p>
+      <p class="boot-line">&gt; ESTABLISHING PROXY CHAINS ON PORT 8080...</p>
+      <p class="boot-line">&gt; DETECTING REMOTE MAINFRAME NODES...</p>
+      <p class="boot-line">&gt; BYPASSING IDS DETECT SYSTEM... [OK]</p>
+      <p class="boot-line highlight">&gt; PAYLOAD READY FOR INJECTION.</p>
+    </div>
+    <button id="btn-start" class="neon-btn">BOOT UP GRID</button>
+    <div class="loading-footer">GUNAKAN TOMBOL W/A/S/D ATAU ARAH UNTUK BERGERAK. TEKAN SPACE UNTUK MERETAS.</div>
+  </div>
+
+  <!-- Main Game GUI -->
+  <div id="game-container">
+    <!-- Game Canvas -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Top Left HUD Panel -->
+    <div class="hud-panel top-left-hud">
+      <div class="hud-header">SYSTEM_STATUS</div>
+      <div class="hud-row">
+        <span>HP:</span>
+        <div class="bar-container">
+          <div id="health-bar" class="bar-fill health" style="width: 100%;"></div>
+        </div>
+        <span id="health-value">100%</span>
+      </div>
+      <div class="hud-row">
+        <span>NRG:</span>
+        <div class="bar-container">
+          <div id="energy-bar" class="bar-fill energy" style="width: 100%;"></div>
+        </div>
+        <span id="energy-value">100%</span>
+      </div>
+      <div class="hud-row flex-between">
+        <span>SCORE: <span id="score-value" class="neon-text">00000</span></span>
+        <span>LEVEL: <span id="level-value" class="neon-text">1</span></span>
+      </div>
+      <div class="hud-row flex-between">
+        <span>HI-SCORE: <span id="hiscore-value" class="neon-text-cyan">00000</span></span>
+        <span>SERVERS: <span id="servers-left-value">0/0</span></span>
+      </div>
+    </div>
+
+    <!-- Bottom Terminal Log Panel -->
+    <div class="hud-panel bottom-log-hud">
+      <div class="hud-header">CONSOLE_OUTPUT</div>
+      <div id="terminal-log" class="terminal-content">
+        <!-- Log logs will appear here -->
+        <p class="log-line text-muted">&gt; System initialized. Awaiting user input...</p>
+      </div>
+    </div>
+
+    <!-- Pause / Escape Menu overlay -->
+    <div id="pause-screen" class="overlay-screen active-hide" style="display: none;">
+      <h2 class="neon-text">SYSTEM_PAUSED</h2>
+      <p class="blink">SEKUTU DEKAT DENGAN FIREWALL. RENCANAKAN KELUARAN.</p>
+      <div class="menu-buttons">
+        <button id="btn-resume" class="neon-btn btn-sm">LANJUTKAN</button>
+        <button id="btn-restart-pause" class="neon-btn btn-sm">MUAT ULANG</button>
+      </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="game-over-screen" class="overlay-screen" style="display: none;">
+      <h1 class="glitch-text text-danger" data-text="CONNECTION_TERMINATED">CONNECTION_TERMINATED</h1>
+      <p>ALARM ANTIVIRUS DIPICU. KONEKSI DIHANCURKAN OLEH ADMIN MAINFRAME.</p>
+      <div class="stat-summary">
+        <p>LEVEL TERCAPAI: <span id="summary-level" class="neon-text">1</span></p>
+        <p>SKOR AKHIR: <span id="summary-score" class="neon-text">0</span></p>
+      </div>
+      <button id="btn-restart" class="neon-btn">JALANKAN ULANG EXPLOIT</button>
+    </div>
+
+    <!-- Victory Screen -->
+    <div id="victory-screen" class="overlay-screen" style="display: none;">
+      <h1 class="glitch-text text-success" data-text="MAINFRAME_OWNED">MAINFRAME_OWNED</h1>
+      <p>ANDA TELAH MERETAS SELURUH SERVER TARGET DAN MENGASUASAI SISTEM!</p>
+      <div class="stat-summary">
+        <p>TOTAL LEVEL: <span id="victory-level" class="neon-text">5</span></p>
+        <p>SKOR AKHIR: <span id="victory-score" class="neon-text">0</span></p>
+      </div>
+      <button id="btn-play-again" class="neon-btn">BERMAIN LAGI</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

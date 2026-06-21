@@ -1,0 +1,430 @@
+/* Cyberpunk Hacker Terminal Style Sheet */
+
+:root {
+  --neon-green: #39ff14;
+  --neon-green-glow: rgba(57, 255, 20, 0.4);
+  --neon-cyan: #00f0ff;
+  --neon-cyan-glow: rgba(0, 240, 255, 0.3);
+  --neon-red: #ff0055;
+  --neon-red-glow: rgba(255, 0, 85, 0.4);
+  --bg-color: #03070c;
+  --panel-bg: rgba(5, 10, 18, 0.85);
+  --panel-border: rgba(57, 255, 20, 0.25);
+  --terminal-font: 'Share Tech Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body, html {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-color);
+  color: var(--neon-green);
+  font-family: var(--terminal-font);
+  overflow: hidden;
+}
+
+/* CRT Screen Effects */
+.crt-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(18, 32, 18, 0) 60%, rgba(0, 0, 0, 0.8) 100%);
+  pointer-events: none;
+  z-index: 999;
+}
+
+.scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.06),
+    rgba(0, 255, 0, 0.02),
+    rgba(0, 0, 255, 0.06)
+  );
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+  z-index: 998;
+}
+
+/* Overlay Screens (Loading, Pause, Game Over, Victory) */
+.overlay-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(3, 7, 12, 0.95);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  padding: 24px;
+  text-align: center;
+  border: 4px solid var(--neon-green);
+  box-shadow: inset 0 0 100px rgba(57, 255, 20, 0.15);
+}
+
+.overlay-screen p {
+  margin-bottom: 24px;
+  max-width: 500px;
+  font-size: 1.1rem;
+}
+
+/* Glitch Text Effect */
+.glitch-text {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  position: relative;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px var(--neon-green-glow);
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-color);
+}
+
+.glitch-text::before {
+  left: 2px;
+  text-shadow: -2px 0 #ff00c8;
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+  left: -2px;
+  text-shadow: -2px 0 #00ffff, 0 2px #ff00c8;
+  clip: rect(85px, 450px, 140px, 0);
+  animation: glitch-anim2 5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% { clip: rect(31px, 9999px, 94px, 0); }
+  10% { clip: rect(112px, 9999px, 76px, 0); }
+  20% { clip: rect(85px, 9999px, 5px, 0); }
+  30% { clip: rect(27px, 9999px, 115px, 0); }
+  40% { clip: rect(73px, 9999px, 29px, 0); }
+  50% { clip: rect(118px, 9999px, 142px, 0); }
+  60% { clip: rect(9px, 9999px, 53px, 0); }
+  70% { clip: rect(138px, 9999px, 82px, 0); }
+  80% { clip: rect(62px, 9999px, 112px, 0); }
+  90% { clip: rect(48px, 9999px, 19px, 0); }
+  100% { clip: rect(84px, 9999px, 126px, 0); }
+}
+
+@keyframes glitch-anim2 {
+  0% { clip: rect(76px, 9999px, 116px, 0); }
+  11% { clip: rect(10px, 9999px, 58px, 0); }
+  22% { clip: rect(122px, 9999px, 85px, 0); }
+  33% { clip: rect(4px, 9999px, 110px, 0); }
+  44% { clip: rect(63px, 9999px, 48px, 0); }
+  55% { clip: rect(139px, 9999px, 12px, 0); }
+  66% { clip: rect(95px, 9999px, 91px, 0); }
+  77% { clip: rect(18px, 9999px, 137px, 0); }
+  88% { clip: rect(112px, 9999px, 76px, 0); }
+  99% { clip: rect(54px, 9999px, 102px, 0); }
+}
+
+.text-danger {
+  color: var(--neon-red) !important;
+  text-shadow: 0 0 10px var(--neon-red-glow) !important;
+}
+
+.text-success {
+  color: var(--neon-green) !important;
+  text-shadow: 0 0 10px var(--neon-green-glow) !important;
+}
+
+/* Loading Boot Sequence */
+.terminal-boot {
+  width: 100%;
+  max-width: 600px;
+  background-color: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--panel-border);
+  padding: 16px;
+  text-align: left;
+  margin-bottom: 30px;
+  border-radius: 4px;
+  height: 160px;
+  overflow-y: hidden;
+}
+
+.boot-line {
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+  opacity: 0.8;
+  white-space: nowrap;
+}
+
+.boot-line.highlight {
+  color: var(--neon-cyan);
+  opacity: 1;
+}
+
+/* Neon buttons */
+.neon-btn {
+  background: transparent;
+  color: var(--neon-green);
+  border: 2px solid var(--neon-green);
+  padding: 12px 28px;
+  font-family: var(--terminal-font);
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 8px var(--neon-green-glow);
+  outline: none;
+}
+
+.neon-btn:hover {
+  background-color: var(--neon-green);
+  color: #000;
+  box-shadow: 0 0 20px var(--neon-green);
+}
+
+.neon-btn:active {
+  transform: scale(0.98);
+}
+
+.neon-btn.btn-sm {
+  padding: 8px 20px;
+  font-size: 0.95rem;
+}
+
+.loading-footer {
+  margin-top: 40px;
+  font-size: 0.75rem;
+  opacity: 0.5;
+}
+
+/* Game Interface Containers */
+#game-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-color);
+}
+
+/* HUD Panels */
+.hud-panel {
+  position: absolute;
+  background-color: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.7), inset 0 0 10px rgba(57, 255, 20, 0.05);
+  border-radius: var(--border-radius-sm);
+  z-index: 10;
+  pointer-events: none; /* Let keys go through if hovering */
+}
+
+.hud-header {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  background-color: var(--neon-green-glow);
+  color: var(--neon-green);
+  letter-spacing: 1px;
+  border-bottom: 1px solid var(--panel-border);
+  text-transform: uppercase;
+}
+
+/* Top Left Status Panel */
+.top-left-hud {
+  top: 16px;
+  left: 16px;
+  width: 280px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hud-row {
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  gap: 8px;
+}
+
+.hud-row span {
+  font-weight: 700;
+  min-width: 32px;
+}
+
+.flex-between {
+  justify-content: space-between;
+}
+
+.neon-text {
+  color: var(--neon-green);
+  text-shadow: 0 0 5px var(--neon-green-glow);
+}
+
+.neon-text-cyan {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 5px var(--neon-cyan-glow);
+}
+
+/* Bars (Health & Energy) */
+.bar-container {
+  flex-grow: 1;
+  height: 12px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(57, 255, 20, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 100%;
+  transition: width 0.2s ease-out;
+}
+
+.bar-fill.health {
+  background-color: var(--neon-green);
+  box-shadow: 0 0 8px var(--neon-green-glow);
+}
+
+.bar-fill.energy {
+  background-color: var(--neon-cyan);
+  box-shadow: 0 0 8px var(--neon-cyan-glow);
+}
+
+/* Bottom Terminal Console Panel */
+.bottom-log-hud {
+  bottom: 16px;
+  left: 16px;
+  width: calc(100vw - 32px);
+  max-width: 600px;
+  height: 110px;
+  display: flex;
+  flex-direction: column;
+}
+
+.terminal-content {
+  flex-grow: 1;
+  padding: 10px;
+  overflow-y: auto;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.log-line {
+  margin-bottom: 4px;
+}
+
+.log-line.text-muted {
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+.log-line.success {
+  color: var(--neon-green);
+}
+
+.log-line.info {
+  color: var(--neon-cyan);
+}
+
+.log-line.danger {
+  color: var(--neon-red);
+}
+
+/* Stat summaries in results */
+.stat-summary {
+  background-color: rgba(0, 0, 0, 0.6);
+  border: 1px solid var(--panel-border);
+  padding: 16px 28px;
+  border-radius: 4px;
+  margin-bottom: 24px;
+}
+
+.stat-summary p {
+  font-size: 1.25rem !important;
+  margin-bottom: 10px !important;
+}
+
+.stat-summary p:last-child {
+  margin-bottom: 0 !important;
+}
+
+.menu-buttons {
+  display: flex;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+/* Blink anim */
+.blink {
+  animation: blink-anim 1.2s infinite steps(1, start);
+}
+
+@keyframes blink-anim {
+  50% { opacity: 0; }
+}
+
+/* Custom Scrollbar for Terminal console */
+.terminal-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.terminal-content::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.terminal-content::-webkit-scrollbar-thumb {
+  background: var(--panel-border);
+}
+
+.terminal-content::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-green);
+}
+
+/* Responsiveness adjustments */
+@media (max-width: 768px) {
+  .glitch-text {
+    font-size: 2.2rem;
+  }
+  
+  .top-left-hud {
+    width: 250px;
+    font-size: 0.8rem;
+  }
+  
+  .bottom-log-hud {
+    max-width: unset;
+    right: 16px;
+  }
+}
